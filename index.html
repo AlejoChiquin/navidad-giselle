@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#173e36"><title>Una Navidad para Giselle</title>
+<style>
+:root{--night:#102f2b;--pine:#19483e;--mint:#b9d8c6;--cream:#fff8ec;--rose:#f1b4c3;--gold:#f4d58a;--ink:#31554a}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 50% 15%,#315e50 0,#173e36 45%,#0d2927 100%);color:var(--cream);font-family:Georgia,'Times New Roman',serif;min-height:100vh;overflow-x:hidden}
+button{font:inherit;touch-action:manipulation}button:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+#snow{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:5}.snowflake{position:absolute;top:-20px;color:#fff;opacity:.7;animation:fall linear infinite;text-shadow:0 0 8px #fff}
+@keyframes fall{to{transform:translate3d(20px,110vh,0) rotate(260deg)}}
+.stars{position:fixed;inset:0;pointer-events:none;opacity:.6;background-image:radial-gradient(#fff 1px,transparent 1.5px),radial-gradient(#f4d58a 1px,transparent 1.5px);background-size:83px 83px,137px 137px;background-position:0 0,35px 52px}
+header{text-align:center;padding:46px 18px 16px;position:relative;z-index:1}.eyebrow{font:700 .68rem/1.4 system-ui,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:#d8c89f}.hero-title{font-size:clamp(2.5rem,8vw,5.5rem);font-weight:400;line-height:1.02;margin:14px 0 12px;color:#fff6e8;text-shadow:0 3px 30px #f1d49a40}.hero-title em{font-style:normal;color:#f4c2ce}.lead{font:400 1rem/1.7 system-ui,sans-serif;color:#d3e4d8;max-width:580px;margin:auto}
+main{width:min(920px,100%);padding:12px 16px 70px;margin:auto;position:relative;z-index:1}.panel{margin:22px 0;padding:clamp(20px,4vw,36px);border:1px solid #ffffff26;border-radius:28px;background:linear-gradient(145deg,#ffffff12,#ffffff08);box-shadow:0 22px 70px #061d1a55;backdrop-filter:blur(8px);text-align:center}.panel h2{font-size:clamp(1.8rem,5vw,2.8rem);font-weight:400;margin:7px 0 10px}.muted{font:400 .93rem/1.7 system-ui,sans-serif;color:#c4d8cd;max-width:590px;margin:0 auto 22px}
+.tree-stage{max-width:600px;margin:18px auto 0;position:relative;touch-action:pan-y}.tree-svg{width:100%;height:auto;overflow:visible;filter:drop-shadow(0 18px 18px #061c1a88)}
+.tree-layer{fill:#24634e;stroke:#83b89b;stroke-width:2.2;stroke-linejoin:round}.tree-layer.alt{fill:#2d765b;stroke:#91c9a6}.trunk{fill:#986847}.garland{fill:none;stroke:#e9c979;stroke-width:3;stroke-linecap:round;stroke-dasharray:4 9;opacity:.9}.topstar{fill:#f8d989;stroke:#fff0bc;stroke-width:2;filter:drop-shadow(0 0 8px #f8d989)}.tree-word{font-family:Georgia,serif;font-weight:bold;fill:#fff7e7;text-anchor:middle;paint-order:stroke;stroke:#164638;stroke-width:2.4px;stroke-linejoin:round;filter:drop-shadow(0 2px 2px #09251e)}.tree-word.final{fill:#ffe5a7}.ornament{cursor:grab;touch-action:none;filter:drop-shadow(0 3px 3px #0a251d99)}.ornament:active{cursor:grabbing}.ornament circle{stroke:#fff4db;stroke-width:1.6}.ornament .cap{fill:#e9d7a5;stroke:#fff4db;stroke-width:1}.ornament .shine{fill:#fff;opacity:.65;pointer-events:none}
+.action-row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:18px 0 4px}.btn{border:1px solid #ffffff45;border-radius:999px;padding:12px 19px;background:#f4d58a;color:#25493d;font:700 .9rem system-ui,sans-serif;box-shadow:0 4px 0 #b99b59;transition:transform .15s,filter .15s}.btn:active{transform:translateY(3px);box-shadow:0 1px 0 #b99b59}.btn.ghost{background:#ffffff12;color:#fff5e8;box-shadow:none}.btn.pink{background:#f2bdca;color:#543744;box-shadow:0 4px 0 #bd8998}.palette{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:16px auto}.swatch{width:48px;height:48px;border-radius:50%;border:2px solid #fff9;display:grid;place-items:center;font-size:1.25rem;box-shadow:0 4px 12px #061d1a55}.swatch[aria-pressed=true]{outline:3px solid var(--gold);outline-offset:3px}.hint{font: .78rem/1.5 system-ui,sans-serif;color:#bed2c5;margin:10px auto 0}
+.hidden{display:none!important}.gift-reveal{margin:-18px auto 0;padding:0 0 8px;max-width:420px;animation:revealUp .75s ease both}.gift-prompt{font: .72rem system-ui,sans-serif;letter-spacing:.12em;color:#e9d29b;margin:0 0 12px;text-align:center}
+@keyframes revealUp{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+.gift-divider{display:none}
+
+.gift-grid{display:flex;align-items:flex-end;justify-content:center;gap:clamp(14px,5vw,34px);margin:4px auto 0;padding:8px}
+.gift{border:0;background:transparent;box-shadow:none;border-radius:0;padding:0;min-width:0;width:clamp(76px,19vw,112px);height:clamp(76px,17vw,96px);display:grid;place-items:center;transition:transform .2s;position:relative}
+.gift:hover{transform:translateY(-5px);background:transparent}
+.parcel{display:block;position:relative;width:76px;height:54px;border:2px solid #f4d9a4;border-radius:4px 4px 7px 7px;background:linear-gradient(110deg,#b8435d 0%,#e8798b 52%,#a93552 100%);box-shadow:0 9px 12px #071d1a77}
+.parcel:before{content:"";position:absolute;z-index:2;left:39%;top:-2px;width:17px;height:100%;background:linear-gradient(90deg,#f3d17d,#fff0bd 50%,#c99b49);border-left:1px solid #b98d43;border-right:1px solid #b98d43}
+.parcel:after{content:"";position:absolute;z-index:3;left:-5px;top:-11px;width:82px;height:14px;border:2px solid #f5dfad;border-radius:4px;background:linear-gradient(110deg,#e36d80,#f4a1a8,#c64d67);box-shadow:0 2px 3px #0004}
+.parcel i,.parcel b{position:absolute;z-index:4;top:-24px;width:23px;height:18px;border:4px solid #f5d88f;border-radius:70% 70% 10% 70%;background:transparent}
+.parcel i{left:15px;transform:rotate(25deg)}
+.parcel b{right:15px;transform:scaleX(-1) rotate(25deg)}
+.parcel-gold .parcel{background:linear-gradient(110deg,#b77b35,#e8b95e 50%,#a86b2e);width:84px;height:62px}
+.parcel-gold .parcel:after{background:linear-gradient(110deg,#d9a94f,#f6d98f,#b77b35);width:90px}
+.parcel-mint .parcel{background:linear-gradient(110deg,#438b79,#78b9a0 50%,#347563);width:70px;height:49px}
+.parcel-mint .parcel:after{background:linear-gradient(110deg,#438b79,#9bd0b5,#347563);width:76px}
+.gift-reveal.showing .mystery-gift{animation:parcelArrive .65s cubic-bezier(.2,.8,.2,1) both}
+.gift-reveal.showing .mystery-gift:nth-child(2){animation-delay:.28s}
+.gift-reveal.showing .mystery-gift:nth-child(3){animation-delay:.56s}
+@keyframes parcelArrive{from{opacity:0;transform:translateY(-22px) scale(.55)}to{opacity:1;transform:translateY(0) scale(1)}}
+.gift.opening-gift{animation:giftOpen .55s ease both}
+@media(max-width:650px){.gift-grid{gap:10px}.gift{width:clamp(65px,22vw,92px);height:68px}}
+.gift.opening-gift{animation:giftOpen .55s ease both}
+@keyframes giftOpen{0%{transform:scale(1) rotate(0)}35%{transform:scale(1.1) rotate(-5deg)}65%{transform:scale(1.12) rotate(5deg)}100%{transform:scale(.94);filter:brightness(1.7);opacity:.6}}
+.gift-art{height:92px;width:100%;display:grid;place-items:center;font-size:3.7rem;filter:drop-shadow(0 7px 6px #0004);position:relative}
+
+.mystery-gift{min-height:132px;justify-content:center}
+.mystery-gift .gift-art{height:92px}
+.mystery-gift .parcel{display:inline-block;font-size:4rem;filter:drop-shadow(0 8px 7px #0005);transition:transform .2s}
+.mystery-gift:hover .parcel{transform:translateY(-5px) rotate(-5deg) scale(1.08)}
+.gift-reveal.showing .mystery-gift{animation:parcelArrive .65s cubic-bezier(.2,.8,.2,1) both}
+.gift-reveal.showing .mystery-gift:nth-child(2){animation-delay:.28s}
+.gift-reveal.showing .mystery-gift:nth-child(3){animation-delay:.56s}
+@keyframes parcelArrive{from{opacity:0;transform:translateY(-30px) scale(.55)}to{opacity:1;transform:translateY(0) scale(1)}}.gift-emoji{font-size:3.3rem;display:block;filter:drop-shadow(0 7px 5px #0004);animation:bob 3s ease-in-out infinite}
+.gift-box{position:relative;display:grid;place-items:center;width:88px;height:76px;margin:0 auto 8px;font-size:3.25rem;cursor:pointer;transform-origin:50% 80%}
+.gift-box.opening{animation:giftPop .85s cubic-bezier(.2,.8,.2,1) both}
+.gift-box.opening::after{content:"✨ ✦ ✨";position:absolute;inset:-12px -25px auto;font-size:1rem;animation:twinkle .85s ease-out both}
+@keyframes giftPop{0%{transform:scale(1) rotate(0)}25%{transform:scale(1.13) rotate(-8deg)}55%{transform:scale(1.2) rotate(8deg)}100%{transform:scale(0) rotate(18deg);opacity:0}}
+@keyframes twinkle{0%{opacity:0;transform:translateY(12px) scale(.5)}45%{opacity:1}100%{opacity:0;transform:translateY(-24px) scale(1.4)}}.gift:nth-child(2) .gift-emoji{animation-delay:.5s}.gift:nth-child(3) .gift-emoji{animation-delay:1s}@keyframes bob{50%{transform:translateY(-6px) rotate(2deg)}}.gift h3{font-weight:400;font-size:1.2rem;margin:10px 0 7px}.gift p{font: .82rem/1.55 system-ui,sans-serif;color:#c6d9ce;min-height:48px;margin:0 0 14px}.gift .btn{font-size:.8rem;padding:10px 13px}
+.modal{position:fixed;inset:0;z-index:20;background:#061b18d9;display:grid;place-items:center;padding:16px}.modal-card{position:relative;width:min(620px,100%);max-height:90dvh;overflow:auto;border-radius:26px;padding:30px 22px 25px;background:linear-gradient(150deg,#fffaf1,#f7e9e1);color:#3b594c;text-align:center;box-shadow:0 25px 100px #0008}.close{position:absolute;right:12px;top:12px;border:0;border-radius:50%;width:38px;height:38px;background:#ead8d7;color:#60484c;font:1.5rem system-ui}.modal-card h2{font-size:2rem;font-weight:400;margin:8px 35px 12px}.modal-eyebrow{font:700 .68rem system-ui;letter-spacing:.18em;text-transform:uppercase;color:#9b7d68}.modal-text{font: .98rem/1.8 system-ui,sans-serif;color:#65796c}.bouquet{font-size:clamp(3.4rem,13vw,6.3rem);line-height:1.35;animation:flowerIn 1.2s both;filter:drop-shadow(0 8px 7px #8b657333)}@keyframes flowerIn{0%{transform:scale(.25) rotate(-15deg);opacity:0}70%{transform:scale(1.08)}100%{transform:scale(1);opacity:1}}.petalline{font-size:1.7rem;color:#d99bab;animation:sway 3s ease-in-out infinite alternate}@keyframes sway{to{transform:translateY(-6px) rotate(5deg)}}.letter{background:#fff5e7;border:1px dashed #d9b995;border-radius:15px;padding:22px;text-align:left;white-space:pre-line;font:1.05rem/1.9 Georgia,serif;color:#5a6256}.gallery{display:grid;grid-template-columns:repeat(2,1fr);gap:11px}.gallery.single-photo{grid-template-columns:minmax(0,1fr);max-width:390px;margin:0 auto}.single-photo .photo-slot{min-height:220px;padding:14px;overflow:hidden}.single-photo .photo-slot img{max-width:100%;max-height:420px}.photo-slot{min-height:160px;border-radius:16px;background:linear-gradient(140deg,#d7eadf,#f4d6df);color:#496b5a;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:10px;font-family:system-ui;text-align:center}.photo-slot:nth-child(2){background:linear-gradient(140deg,#f8e7b5,#efd3dc)}.photo-slot:nth-child(3){background:linear-gradient(140deg,#d9e6f3,#f4dce3)}.photo-slot:nth-child(4){background:linear-gradient(140deg,#d8ebd5,#f7e7c6)}.photo-slot strong{font:1.12rem Georgia;margin:8px 0 4px}.photo-slot span{font-size:.78rem}.photo-slot img{display:block;width:100%;height:auto;max-height:420px;object-fit:contain;object-position:center;border-radius:11px;margin:0 auto}.closing{font:italic 1.1rem/1.8 Georgia,serif;color:#e6d6b8;margin:24px auto 0}.footer{text-align:center;padding:10px 18px 40px;font: .78rem system-ui,sans-serif;color:#a9c5b5}
+@media(max-width:650px){header{padding-top:35px}.gift-grid{gap:10px}.gift{width:clamp(76px,23vw,96px);height:82px}.parcel{transform:scale(.88)}.panel{border-radius:22px}.photo-slot{min-height:130px}}
+</style></head>
+<body><div class="stars"></div><div id="snow"></div>
+<header><h1 class="hero-title">Para <em>Giselle</em></h1></header>
+<main>
+<section class="panel" id="treePanel">
+
+ <div class="tree-stage">
+ <svg class="tree-svg" id="treeSvg" viewBox="0 0 520 455" aria-label="Árbol de Navidad formado con el nombre Giselle">
+  <path d="M260 92 L222 157 L239 151 L192 230 L214 221 L157 309 L213 292 L198 354 Q260 375 322 354 L307 292 L363 309 L306 221 L328 230 L281 151 L298 157 Z" fill="#174b3c" opacity=".26" stroke="#8fc6a4" stroke-width="2" stroke-dasharray="3 8"/>
+  <path class="garland" d="M224 158 Q260 180 296 158 M194 231 Q260 266 326 231 M160 309 Q260 352 360 309"/>
+  <rect class="trunk" x="245" y="367" width="30" height="50" rx="6"/>
+  <path class="topstar" d="M260 10 L272 36 L300 39 L279 58 L285 86 L260 71 L235 86 L241 58 L220 39 L248 36 Z"/>
+  <g id="nameLines"></g><g id="ornaments"></g>
+ </svg>
+ <div class="gift-reveal hidden" id="giftsPanel">
+  <p class="gift-prompt">✦ Elige una sorpresa ✦</p>
+  <div class="gift-grid" aria-label="Tres regalos sorpresa">
+   <button class="gift mystery-gift parcel-rose" data-open="flowers" aria-label="Abrir regalo sorpresa"><span class="parcel"><i></i><b></b></span></button>
+   <button class="gift mystery-gift parcel-gold" data-open="letter" aria-label="Abrir regalo sorpresa"><span class="parcel"><i></i><b></b></span></button>
+   <button class="gift mystery-gift parcel-mint" data-open="gallery" aria-label="Abrir regalo sorpresa"><span class="parcel"><i></i><b></b></span></button>
+  </div>
+ </div>
+ <div class="palette" aria-label="Elige un adorno">
+  <button class="swatch" style="background:#d65f72" data-color="#d65f72" aria-label="Esfera roja" aria-pressed="true">●</button>
+  <button class="swatch" style="background:#e9c66f" data-color="#e9c66f" aria-label="Esfera dorada" aria-pressed="false">★</button>
+  <button class="swatch" style="background:#eaa9bd" data-color="#eaa9bd" aria-label="Esfera rosada" aria-pressed="false">●</button>
+  <button class="swatch" style="background:#82b8c5" data-color="#82b8c5" aria-label="Esfera celeste" aria-pressed="false">●</button>
+  <button class="swatch" style="background:#a9cfad" data-color="#a9cfad" aria-label="Esfera verde" aria-pressed="false">❄</button>
+  <button class="swatch" style="background:#fff2d6;color:#7b6241" data-color="#fff2d6" aria-label="Estrella" aria-pressed="false">✦</button>
+ </div>
+ <div class="action-row"><button class="btn ghost" id="removeAll">Quitar adornos</button><button class="btn" id="finishTree">Terminé de decorar ✨</button></div>
+
+
+ </div></main><footer>Hecho por Miguel con magia, paciencia y espíritu navideño · ✦</footer>
+<div class="modal hidden" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modal-card"><button class="close" id="closeModal" aria-label="Cerrar">×</button><div id="modalContent"></div></div></div>
+<script>
+const snow=document.getElementById('snow');for(let i=0;i<42;i++){const s=document.createElement('span');s.className='snowflake';s.textContent=i%4?'❄':'✧';s.style.left=Math.random()*100+'%';s.style.animationDuration=(8+Math.random()*12)+'s';s.style.animationDelay=(-Math.random()*18)+'s';s.style.fontSize=(8+Math.random()*12)+'px';snow.appendChild(s)}
+// El nombre aparece progresivamente y sus líneas dibujan la silueta del árbol.
+const name='Giselle',nameLines=document.getElementById('nameLines'),svg=document.getElementById('treeSvg');
+const rows=[{text:'G',y:139,size:30},{text:'Gi',y:174,size:29},{text:'Gis',y:209,size:28},{text:'Gise',y:244,size:27},{text:'Gisel',y:279,size:26},{text:'Giselle',y:314,size:25}];
+rows.forEach((r,i)=>{const t=document.createElementNS('http://www.w3.org/2000/svg','text');t.setAttribute('x','260');t.setAttribute('y',r.y);t.setAttribute('font-size',r.size);t.setAttribute('class','tree-word');t.textContent=r.text;t.style.opacity='0';t.style.transition='opacity .65s ease';nameLines.appendChild(t);setTimeout(()=>{t.style.opacity='1';if(i===rows.length-1)t.classList.add('final')},650+i*650)});
+const ornamentLayer=document.getElementById('ornaments');let chosen='#d65f72',drag=null,offset={x:0,y:0};
+document.querySelectorAll('.swatch').forEach(b=>b.addEventListener('click',()=>{chosen=b.dataset.color;document.querySelectorAll('.swatch').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));addOrnament()}));
+function point(evt){const p=svg.createSVGPoint();p.x=evt.clientX;p.y=evt.clientY;return p.matrixTransform(svg.getScreenCTM().inverse())}
+function addOrnament(){const positions=[[205,163],[315,164],[183,229],[337,231],[164,292],[354,292],[235,119],[286,273],[219,306],[302,207],[195,270],[328,285],[250,340],[260,191]];const [x,y]=positions[ornamentLayer.children.length%positions.length];const g=document.createElementNS('http://www.w3.org/2000/svg','g');g.setAttribute('class','ornament');g.setAttribute('transform',`translate(${x} ${y})`);g.innerHTML=`<circle r="12" fill="${chosen}"/><path class="cap" d="M-4 -12 L-4 -16 L4 -16 L4 -12"/><ellipse class="shine" cx="-4" cy="-4" rx="2.4" ry="4"/>`;g.addEventListener('pointerdown',e=>{e.preventDefault();const p=point(e),tr=g.transform.baseVal.consolidate().matrix;drag={el:g,dx:p.x-tr.e,dy:p.y-tr.f};g.setPointerCapture(e.pointerId)});g.addEventListener('pointermove',e=>{if(!drag||drag.el!==g)return;const p=point(e);const x=Math.max(115,Math.min(405,p.x-drag.dx)),y=Math.max(105,Math.min(355,p.y-drag.dy));g.setAttribute('transform',`translate(${x} ${y})`)});g.addEventListener('pointerup',()=>drag=null);g.addEventListener('pointercancel',()=>drag=null);g.addEventListener('click',e=>{if(!drag)g.remove()});ornamentLayer.appendChild(g)}
+document.getElementById('removeAll').onclick=()=>ornamentLayer.replaceChildren();
+document.getElementById('finishTree').addEventListener('click',()=>{const gifts=document.getElementById('giftsPanel');if(!gifts.classList.contains('hidden'))return;gifts.classList.remove('hidden');gifts.classList.add('showing');});
+const modal=document.getElementById('modal'),content=document.getElementById('modalContent');
+const templates={
+flowers:`<h2 id="modalTitle">Un ramito de flores 💐</h2><div class="bouquet">🌷🌼🌹<br>🌸💐🌻</div><p class="modal-text">Un ramito para ti. ♡</p>`,
+letter:`<div class="modal-eyebrow">unas palabritas</div><h2 id="modalTitle">Para Giselle 💌</h2><div class="letter">Hola, Giselle:\n\nEspero que esta Navidad te regale momentos bonitos, muchas sonrisas y tranquilidad. Que puedas disfrutar de las pequeñas cosas, compartir con las personas que quieres y guardar recuerdos que te hagan feliz.\n\nEste es un detallito sencillo, preparado con mucho cariño, para desearte una Navidad preciosa y un año lleno de cosas buenas.\n\n¡Feliz Navidad! ✨</div>`,
+gallery:`<h2 id="modalTitle">Un recuerdo cool 📸</h2><div class="gallery single-photo"><div class="photo-slot">📷<strong>Una foto especial</strong></div></div>`
+};
+function openGift(type){content.innerHTML=templates[type];modal.classList.remove('hidden');document.body.style.overflow='hidden'}
+function closeGift(){modal.classList.add('hidden');document.body.style.overflow=''}
+document.querySelectorAll('[data-open]').forEach(b=>b.addEventListener('click',()=>{
+ const card=b.closest('.gift');card.classList.add('opening-gift');
+ setTimeout(()=>{card.classList.remove('opening-gift');openGift(b.dataset.open)},550);
+}));
+document.getElementById('closeModal').addEventListener('click',closeGift);modal.addEventListener('click',e=>{if(e.target===modal)closeGift()});document.addEventListener('keydown',e=>{if(e.key==='Escape')closeGift()});
+</script></body></html>
